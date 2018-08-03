@@ -13,4 +13,4 @@ or use [IConfiguration](https://docs.microsoft.com/en-us/dotnet/api/microsoft.ex
 You have to call `Open` method for connecting stream and `Close` method for disconnecting. It also would be very helpful to dispose instance of `Alpaca.Markets.SockClient` object using standard .NET `IDisposable` pattern. You should explicitly subscribe/unsubscribe streaming events using appropriate `SubscribeXXX` and `UnsubscribeXXX` methods.
 
 ## Examples
-See usage examples for each event type in unit test [NatsClientTest.cs](https://github.com/alpacahq/alpaca-trade-api-csharp/blob/master/Alpaca.Markets.Tests/NatsClientGeneralTest.cs).
+See usage examples for each event type in unit test [NatsClientTest.cs](https://github.com/alpacahq/alpaca-trade-api-csharp/blob/master/Alpaca.Markets.Tests/NatsClientTest.cs).
