@@ -1,5 +1,5 @@
 # Alpaca Streaming API .NET Client
-All WebSocket-based streaming messages described [here](https://docs.alpaca.markets/#tag/streaming-overview) are available for you via events of `Alpaca.Markets.SockClient` class. All these events provides you read-only interfaces for related JSON objects.
+All WebSocket-based streaming messages described [here](https://docs.alpaca.markets/api-documentation/api-v2/streaming/) are available for you via events of `Alpaca.Markets.SockClient` class. All these events provides you read-only interfaces for related JSON objects.
 
 ## Client instance creation
 For creating instance of `Alpaca.Markets.SockClient` object you have to specify API ID, secret key and API endpoint URL. You have two main options - provide these values as parameters in constructor (last parameter is optional and can be omitted):
