@@ -1,4 +1,4 @@
-# Alpaca Streaming API .NET Client
+# Alpaca Streaming API .NET Clients
 
 All WebSocket-based streaming messages described [here](https://alpaca.markets/docs/api-documentation/api-v2/streaming/) and [here](https://alpaca.markets/docs/api-documentation/api-v2/market-data/streaming/) is available for you via events of `Alpaca.Markets.AlpacaStreamingClient` and `Alpaca.Markets.AlpacaDataStreamingClient` classes respectively. All these events provide you read-only interfaces for related JSON objects.
 
