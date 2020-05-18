@@ -20,9 +20,11 @@ var client = new Alpaca.Markets.AlpacaTradingClient(
 Version 3.5.0 of SDK also provides a set of helper extension methods for even simplifying code above. For example, you can use a next code snippet for achieving same result:
 ```cs
 var client = new Alpaca.Markets.AlpacaTradingClient(
-    Environments.Paper.GetAlpacaTradingClientConfiguration(new SecretKey(KEY_ID, SECRET_KEY)));
+    Environments.Paper.GetAlpacaTradingClientConfiguration(
+        new SecretKey(KEY_ID, SECRET_KEY)));
 ```
 or even better:
 ```cs
-var client = Environments.Paper.GetAlpacaTradingClient(new SecretKey(KEY_ID, SECRET_KEY)));
+var client = Environments.Paper.GetAlpacaTradingClient(
+    new SecretKey(KEY_ID, SECRET_KEY)));
 ```
