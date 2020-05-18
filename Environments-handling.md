@@ -29,5 +29,5 @@ var client = new Alpaca.Markets.AlpacaTradingClient(
 or even better:
 ```cs
 var client = Environments.Paper.GetAlpacaTradingClient(
-    new SecretKey(KEY_ID, SECRET_KEY)));
+    new SecretKey(KEY_ID, SECRET_KEY));
 ```
