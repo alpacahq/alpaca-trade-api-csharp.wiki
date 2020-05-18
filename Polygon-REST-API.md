@@ -1,15 +1,13 @@
 # Polygon REST API .NET Client
-All REST endpoints described [here](https://polygon.io/docs) also available as asynchronous methods of `Alpaca.Markets.PolygonDataClient` class. All these methods return read-only interfaces for related JSON objects.
+
+All REST endpoints described [here](https://polygon.io/docs) also available as asynchronous methods of `Alpaca.Markets.PolygonDataClient` class. All these methods return read-only interfaces for related JSON objects or read-only lists/dictionaries of immutable objects deserialized from JSON and represented via read-only interfaces.
 
 ## Client Instance Creation
-For creating an instance of `Alpaca.Markets.PolygonDataClient` object you have to specify API ID, secret key and API endpoint URL using `Alpaca.Markets.PolygonDataClientConfiguration` object properties:
+
+For creating an instance of `Alpaca.Markets.PolygonDataClient` class we recommend using special extension methods of the IEnvironment interface designed for this task.
+
 ```cs
-var client = new Alpaca.Markets.PolygonDataClient(
-    new Alpaca.Markets.PolygonDataClientConfiguration
-    {
-        KeyId = KEY_ID,
-        ApiEndpoint = new Uri(API_URL)
-    });
+var client = Environments.Paper.GetPolygonDataClient(KEY_ID, SECRET_KEY);
 ```
 
-For simplifying your code you can use `Environments` class provided by SDK. You can read more about this class and related interfaces and extension methods on [this](https://github.com/alpacahq/alpaca-trade-api-csharp/wiki/Environments-handling). Wiki page.
+You can read more about these extension methods on [this](./Environments-handling) Wiki page.
