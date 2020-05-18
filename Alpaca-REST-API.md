@@ -1,6 +1,6 @@
 # Alpaca REST API .NET Clients
 
-All REST endpoints described [here](https://alpaca.markets/docs/api-documentation/api-v2/) also available as asynchronous methods of `Alpaca.Markets.AlpacaTradingClient` and `Alpaca.Markets.AlpacaDataClient` classes. All these methods return read-only interfaces for related JSON objects or read-only lists/dictionaries of immutable objects deserialized from JSON and represented via read-only interfaces.
+All REST endpoints described [here](https://alpaca.markets/docs/api-documentation/api-v2/) and [here](https://alpaca.markets/docs/api-documentation/api-v2/market-data/) also available as asynchronous methods of `Alpaca.Markets.AlpacaTradingClient` and `Alpaca.Markets.AlpacaDataClient` classes respectively. All these methods return read-only interfaces for related JSON objects or read-only lists/dictionaries of immutable objects deserialized from JSON and represented via read-only interfaces.
 
 ## Client Instance Creation
 
