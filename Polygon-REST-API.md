@@ -7,7 +7,7 @@ All REST endpoints described [here](https://polygon.io/docs) also available as a
 For creating an instance of `Alpaca.Markets.PolygonDataClient` class we recommend using special extension methods of the IEnvironment interface designed for this task.
 
 ```cs
-var client = Environments.Paper.GetPolygonDataClient(KEY_ID, SECRET_KEY);
+var client = Environments.Paper.GetPolygonDataClient(KEY_ID);
 ```
 
 You can read more about these extension methods on [this](./Environments-handling) Wiki page.
