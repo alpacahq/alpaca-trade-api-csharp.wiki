@@ -9,13 +9,13 @@ For creating an instance of each client class we recommend using special extensi
 For `Alpaca.Markets.AlpacaTradingClient` class:
 
 ```cs
-Environments.Paper.GetAlpacaTradingClient(new SecretKey(KEY_ID, SECRET_KEY)));
+var client = Environments.Paper.GetAlpacaTradingClient(new SecretKey(KEY_ID, SECRET_KEY));
 ```
 
 For `Alpaca.Markets.AlpacaDataClient` class:
 
 ```cs
-Environments.Paper.AlpacaDataClient(new SecretKey(KEY_ID, SECRET_KEY)));
+var client = Environments.Paper.AlpacaDataClient(new SecretKey(KEY_ID, SECRET_KEY));
 ```
 
 You can read more about these extension methods on [this](./Environments-handling) Wiki page.
