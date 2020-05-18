@@ -1,19 +1,25 @@
 # Alpaca Streaming API .NET Client
-All WebSocket-based streaming messages described [here](https://docs.alpaca.markets/api-documentation/api-v2/streaming/) are available for you via events of `Alpaca.Markets.AlpacaStreamingClient` class. All these events provide you read-only interfaces for related JSON objects.
+
+All WebSocket-based streaming messages described [here](https://alpaca.markets/docs/api-documentation/api-v2/streaming/) and [here](https://alpaca.markets/docs/api-documentation/api-v2/market-data/streaming/) is available for you via events of `Alpaca.Markets.AlpacaStreamingClient` and `Alpaca.Markets.AlpacaDataStreamingClient` classes respectively. All these events provide you read-only interfaces for related JSON objects.
 
 ## Client Instance Creation
-For creating an instance of `Alpaca.Markets.AlpacaStreamingClient` object you have to specify API ID, secret key and API endpoint URL using `Alpaca.Markets.AlpacaStreamingClientConfiguration` object properties:
+
+For creating an instance of each client class we recommend using special extension methods of the `IEnvironment` interface designed for this task.
+
+For `Alpaca.Markets.AlpacaStreamingClient` class:
+
 ```cs
-var client = new Alpaca.Markets.AlpacaStreamingClient(
-    new Alpaca.Markets.AlpacaStreamingClientConfiguration
-    {
-        KeyId = KEY_ID,
-        SecretKey = SECRET_KEY,
-        ApiEndpoint = new Uri(API_URL)
-    }
+var client = Environments.Paper.GetAlpacaStreamingClient(new SecretKey(KEY_ID, SECRET_KEY));
 ```
 
-For simplifying your code you can use `Environments` class provided by SDK. You can read more about this class and related interfaces and extension methods on [this](https://github.com/alpacahq/alpaca-trade-api-csharp/wiki/Environments-handling). Wiki page.
+For `Alpaca.Markets.AlpacaDataStreamingClient` class:
+
+```cs
+var client = Environments.Paper.AlpacaDataStreamingClient(new SecretKey(KEY_ID, SECRET_KEY));
+```
+
+You can read more about these extension methods on [this](./Environments-handling) Wiki page.
 
 ## General Usage Pattern
-You have to call `ConnectAsync` method for connecting stream and `DisconnectAsync` for disconnecting. It also would be very helpful to free resources used by the instance of `Alpaca.Markets.AlpacaStreamingClient` object using standard .NET `IDisposable` pattern. Another helpful method is `ConnectAndAuthenticateAsync` - you can use it if you do not want to track _connected_ and _authenticated_ states separately.
+
+You have to call the `ConnectAsync` method for connecting the stream and the `DisconnectAsync` method for disconnecting. It also would be very helpful to free resources used by the instance of `Alpaca.Markets.AlpacaStreamingClient` or `Alpaca.Markets.AlpacaDataStreamingClient` objects using standard .NET `IDisposable` pattern. Another helpful method is `ConnectAndAuthenticateAsync` - you can use it if you do not want to track _connected_ and _authenticated_ states separately.
