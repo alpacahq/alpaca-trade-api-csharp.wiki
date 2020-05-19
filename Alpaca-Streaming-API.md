@@ -28,14 +28,14 @@ You have to call the `ConnectAsync` method for connecting the stream and the `Di
 
 The `Alpaca.Markets.AlpacaStreamingClient` class provides two events:
 
-* The `OnAccountUpdate` event occurred when a new account update received from stream.
-* The `OnTradeUpdate` event occurred when a new trade (order) update received from stream.
+* The `OnAccountUpdate` event occurred when a new account update received from the stream.
+* The `OnTradeUpdate` event occurred when a new trade (order) update received from the stream.
 
-As soon as client will connect and successfully authenticate you will receive these events. You do not need to call any special methods for enabling/disabling these events - just subscribe to them as usual .NET events.
+As soon as a client will connect and successfully authenticate you will receive these events. You do not need to call any special methods for enabling/disabling these events - just subscribe to them as usual .NET events.
 
 ## Subscribing Data Updates
 
-The `Alpaca.Markets.AlpacaDataStreamingClient` class uses another approach for active subscriptions management. Each active subscription represented as instance of `IAlpacaDataSubscription<T>` generic interface, instantiated with specific update type.
+The `Alpaca.Markets.AlpacaDataStreamingClient` class uses another approach for active subscriptions management. Each active subscription represented as an instance of `IAlpacaDataSubscription<T>` generic interface, instantiated with specific update type.
 
 * You have to obtain such a subscription object using the `GetQuoteSubscription`, `GetMinuteAggSubscription`, or `GetMinuteAggSubscription` method.
 * Each subscription object exposes the `Received` event with specific update type (`IStreamTrade` for trade subscription, `IStreamQuote` for quote subscription, `IStreamAgg` for minute aggregates subscription) - you should subscribe this .NET event for receiving notifications from the streaming client.
