@@ -2,7 +2,7 @@
 
 The [Alpaca.Markets](https://www.nuget.org/packages/Alpaca.Markets) NuGet package contains the .NET SDK that provides unified access for different API endpoints:
 
-## Alpaca Markets API endpoints
+## Alpaca Markets API Endpoints
 
 These endpoints available for both paper and brokerage accounts:
 
@@ -11,13 +11,15 @@ These endpoints available for both paper and brokerage accounts:
 * Alpaca [Trading Data Streaming API](https://alpaca.markets/docs/api-documentation/api-v2/streaming/) - via the [AlpacaStreamingClient](./Alpaca-Streaming-API) class.
 * Alpaca [Market Data Streaming API](https://alpaca.markets/docs/api-documentation/api-v2/market-data/streaming/) - via the [AlpacaDataStreamingClient](./Alpaca-Streaming-API) class.
 
-## Polygon.io API endpoints
+## Polygon.io API Endpoints
 
 These endpoints available only for users with brokerage accounts:
 
 * Polygon [Market Data API](https://polygon.io/docs) - via the [PolygonDataClient](./Polygon-REST-API) class.
 * Polygon [Market Data Streaming API](https://polygon.io/sockets) - via the [PolygonStreamingClient](./Polygon-Streaming-API) class.
 
-## Additional topics
+## Additional Topics
 
-* You can read how to handle `Paper` and `Live` environments easily with the help of [extension methods](./Environments-handling) provided by SDK.
+* How to handle `Paper` and `Live` environments easily with the help of [extension methods](./Environments-handling) provided by SDK.
+* Two main options for configuring new order placement request: low-level and high-level described on [this](./Order-Placement) page.
+* Two authentication options available for Alpaca API connectors discussed on [this](./Authentication-Types) page.
