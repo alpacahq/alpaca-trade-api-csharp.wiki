@@ -9,11 +9,35 @@ For placing new orders on the Alpaca you can use the method `PostOrderAsync` of 
 
 ## Base Order Types
 
-The SDK provides a set of strongly-typed classes that represent different order types: `MarketOrder`, `LimitOrder`, `StopOrder`, and `StopLimitOrder`. You unable to create instances of these types directly but each class provides two factory methods `Buy` and `Sell` (with appropriate number of price arguments) for creating buy and sell orders respectively.
+The SDK provides a set of strongly-typed classes that represent different order types: `MarketOrder`, `LimitOrder`, `StopOrder`, and `StopLimitOrder`. You unable to create instances of these types directly but each class provides two factory methods `Buy` and `Sell` (with an appropriate number of price arguments) for creating buy and sell orders respectively.
 
-Additionally, you can use the extension methods of the `OrderSide` enum provided by SDK: `Market`, `Limit`, 'Stop`, and `StopLimit`. All these methods call appropriate factory methods of related classes and can be used in cases when you have order side calculated as a value of `OrderSide` enum.
+Additionally, you can use the extension methods of the `OrderSide` enum provided by SDK: `Market`, `Limit`, `Stop`, and `StopLimit`. All these methods call appropriate factory methods of related classes and can be used in cases when you have order side calculated as a value of `OrderSide` enum.
 
 In both cases (factory or extension methods) the `Duration` property value will be equal to `TimeInForce.Day` and if you need another order duration you can change this property using setter or a fluent helper method (see below).
+
+### Examples
+
+```cs
+var client = Environments.Live
+    .GetAlpacaTradingClient(new SecretKey(KEY_ID, SECRET_KEY));
+
+// Market orders - using the factory method and the extension method
+await client.PostOrderAsync(MarketOrder.Buy("AAPL", 10));
+await client.PostOrderAsync(OrderSide.Sell.Market("AAPL", 10));
+
+// Limit orders - using the factory method and the extension method
+await client.PostOrderAsync(LimitOrder.Sell("AAPL", 10, 1000M));
+await client.PostOrderAsync(OrderSide.Buy.Limit("AAPL", 10, 1000M));
+
+// Stop orders - using the factory method and the extension method
+await client.PostOrderAsync(StopOrder.Buy("AAPL", 10, 1000M));
+await client.PostOrderAsync(OrderSide.Sell.Stop("AAPL", 10, 1000M));
+
+// Stop limit orders - using the factory method and the extension method
+// The first price is the stop price and the second price is the limit price
+await client.PostOrderAsync(StopLimitOrder.Sell("AAPL", 10, 1000M, 990M));
+await client.PostOrderAsync(OrderSide.Buy.StopLimit("AAPL", 10, 1000M, 1010M));
+```
 
 ## Advanced Oder Types
 
@@ -25,7 +49,7 @@ The advanced order types (stop-loss orders, OCO orders, brackets) can be constru
 
 ## Fluent Interface Methods
 
-The `OrderBase` class has some properties that initialized with default values. You can use property setters for changing these default values or extension methods provided by SDK. These extension methods are implemented as a fluent interface methods and it allows you to pass fully configured order request into the `PostOrderAsync` method without creating the temporary object: 
+The `OrderBase` class has some properties that initialized with default values. You can use property setters for changing these default values or extension methods provided by SDK. These extension methods are implemented as fluent interface methods and it allows you to pass fully configured order request into the `PostOrderAsync` method without creating the temporary object: 
 
 * The `WithDuration` method sets the `Duration` property value.
 * The `WithClientOrderId' method sets the `ClientOrderId` property value.
