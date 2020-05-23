@@ -21,19 +21,19 @@ In both cases (factory or extension methods) the `Duration` property value will 
 var client = Environments.Live
     .GetAlpacaTradingClient(new SecretKey(KEY_ID, SECRET_KEY));
 
-// Market orders - using the factory method and the extension method
+// The market orders - using the factory method and the extension method
 await client.PostOrderAsync(MarketOrder.Buy("AAPL", 10));
 await client.PostOrderAsync(OrderSide.Sell.Market("AAPL", 10));
 
-// Limit orders - using the factory method and the extension method
+// The limit orders - using the factory method and the extension method
 await client.PostOrderAsync(LimitOrder.Sell("AAPL", 10, 1000M));
 await client.PostOrderAsync(OrderSide.Buy.Limit("AAPL", 10, 1000M));
 
-// Stop orders - using the factory method and the extension method
+// The stop orders - using the factory method and the extension method
 await client.PostOrderAsync(StopOrder.Buy("AAPL", 10, 1000M));
 await client.PostOrderAsync(OrderSide.Sell.Stop("AAPL", 10, 1000M));
 
-// Stop limit orders - using the factory method and the extension method
+// The stop limit orders - using the factory method and the extension method
 // The first price is the stop price and the second price is the limit price
 await client.PostOrderAsync(StopLimitOrder.Sell("AAPL", 10, 1000M, 990M));
 await client.PostOrderAsync(OrderSide.Buy.StopLimit("AAPL", 10, 1000M, 1010M));
@@ -47,10 +47,28 @@ The advanced order types (stop-loss orders, OCO orders, brackets) can be constru
 * The `StopLoss` method converts any simple order into the stop-loss order.
 * The `Bracket` method converts any simple order into the bracket order.
 
+### Examples
+
+All three advanced orders examples demonstrate how to place orders described on this [Help](https://alpaca.markets/docs/trading-on-alpaca/orders/) page.
+
+```cs
+var client = Environments.Live
+    .GetAlpacaTradingClient(new SecretKey(KEY_ID, SECRET_KEY));
+
+// The OCO order with the the stop limit leg order
+await client.PostOrderAsync(LimitOrder.Sell("SPY", 100, 301M).OneCancelsOther(299M, 298.5M));
+
+// The stop loss order with the stop limit leg order
+await client.PostOrderAsync(OrderSide.Buy.Market("SPY", 100).StopLoss(299M, 298.5M));
+
+// The bracket order with the too leg's orders - limit and stop limit
+await client.PostOrderAsync(OrderSide.Buy.Market("SPY", 100).Bracket(301M, 299M, 298.5M));
+```
+
 ## Fluent Interface Methods
 
 The `OrderBase` class has some properties that initialized with default values. You can use property setters for changing these default values or extension methods provided by SDK. These extension methods are implemented as fluent interface methods and it allows you to pass fully configured order request into the `PostOrderAsync` method without creating the temporary object: 
 
 * The `WithDuration` method sets the `Duration` property value.
-* The `WithClientOrderId' method sets the `ClientOrderId` property value.
-* The `WithExtendedHours' method sets the `ExtendedHours` property value.
+* The `WithClientOrderId` method sets the `ClientOrderId` property value.
+* The `WithExtendedHours` method sets the `ExtendedHours` property value.
