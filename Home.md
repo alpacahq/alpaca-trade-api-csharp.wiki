@@ -23,4 +23,4 @@ These endpoints available only for users with brokerage accounts:
 * How to handle `Paper` and `Live` environments easily with the help of [extension methods](./Environments-handling) provided by SDK.
 * Two main options for configuring new order placement request: low-level and high-level described on [this](./Order-Placement) page.
 * Two authentication options available for Alpaca API connectors discussed on [this](./Authentication-Types) page.
-* Time intervals handling for REST API requests discussed on [this](./Time-Intervals)page.
+* Time intervals handling for REST API requests discussed on [this](./Time-Intervals) page.
