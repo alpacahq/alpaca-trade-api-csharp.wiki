@@ -9,9 +9,9 @@ For placing new orders on the Alpaca you can use the method `PostOrderAsync` of 
 
 ## Base Order Types
 
-The SDK provides a set of strongly-typed classes that represent different order types: `MarketOrder`, `LimitOrder`, `StopOrder`, and `StopLimitOrder`. You unable to create instances of these types directly but each class provides two factory methods `Buy` and `Sell` (with an appropriate number of price arguments) for creating buy and sell orders respectively.
+The SDK provides a set of strongly-typed classes that represent different order types: `MarketOrder`, `LimitOrder`, `StopOrder`, `StopLimitOrder`, and `TrailingStopOrder`. You unable to create instances of these types directly but each class provides two factory methods `Buy` and `Sell` (with an appropriate number of price arguments) for creating buy and sell orders respectively.
 
-Additionally, you can use the extension methods of the `OrderSide` enum provided by SDK: `Market`, `Limit`, `Stop`, and `StopLimit`. All these methods call appropriate factory methods of related classes and can be used in cases when you have order side calculated as a value of `OrderSide` enum.
+Additionally, you can use the extension methods of the `OrderSide` enum provided by SDK: `Market`, `Limit`, `Stop`, `StopLimit`, and `TrailingStop`. All these methods call appropriate factory methods of related classes and can be used in cases when you have order side calculated as a value of `OrderSide` enum.
 
 In both cases (factory or extension methods) the `Duration` property value will be equal to `TimeInForce.Day` and if you need another order duration you can change this property using setter or a fluent helper method (see below).
 
@@ -37,11 +37,16 @@ await client.PostOrderAsync(OrderSide.Sell.Stop("AAPL", 10, 1000M));
 // The first price is the stop price and the second price is the limit price
 await client.PostOrderAsync(StopLimitOrder.Sell("AAPL", 10, 1000M, 990M));
 await client.PostOrderAsync(OrderSide.Buy.StopLimit("AAPL", 10, 1000M, 1010M));
+
+// The trailing stop orders - using the factory method and the extension method
+// The fist case is the dollar offset and the second case is the percent offset
+await client.PostOrderAsync(TrailingStopOrder.Sell("AAPL", 10, TrailOffset.InDollars(10M)));
+await client.PostOrderAsync(OrderSide.Buy.TrailingStop("AAPL", 10, TrailOffset.InPercent(0.90M)));
 ```
 
 ## Advanced Oder Types
 
-The advanced order types (stop-loss orders, OCO orders, brackets) can be constructed only from simple order types. So, you have to create base order using one of the methods described in the previous section and call a static factory method for converting this simple order into the advanced one:
+The advanced order types (stop-loss orders, OCO orders, brackets) can be constructed only from simple order types. So, you have to create a base order using one of the methods described in the previous section and call a static factory method for converting this simple order into the advanced one:
 
 * The `OneCancelsOther` method converts `LimitOrder` into the OCO order.
 * The `StopLoss` method converts any simple order into the stop-loss order.
