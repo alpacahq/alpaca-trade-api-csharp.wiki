@@ -10,7 +10,18 @@ The extensions package makes one additional step for supporting ASP.NET Core sce
 
 ### Examples
 
-TBD
+You have to add such calls in your services configuration method (depends on your host):
+
+```cs
+// Registers IAlpacaTradingClient interface in the dependency injection container
+builder.Services.AddAlpacaTradingClient(Environments.Paper, SECRET_KEY);
+
+// Registers IAlpacaDataClient interface in the dependency injection container
+builder.Services.AddAlpacaDataClient(Environments.Paper, SECRET_KEY);
+
+// Registers IPolygonDataClient interface in the dependency injection container
+builder.Services.AddPolygonDataClient(Environments.Paper, KEY_ID);
+```
 
 ## Proxy Agent Support
 
@@ -20,7 +31,17 @@ The `IEnvironment` interface provides you way for customizing any URL used by yo
 
 ### Examples
 
-TBD
+```cs
+// Override Alpaca Proxy Agent URL used by this environment
+var alpacaDataStreamingClient = Environments.Paper
+    .WithProxyForAlpacaDataStreamingClient("ws://localhost:8888")
+    .GetAlpacaDataStreamingClient(SECRET_KEY).WithReconnect();
+
+// Use the default DATA_PROXY_WS environment variable or default Alpaca Proxy Agent URL
+var polygonStreamingClient = Environments.Live
+    .WithProxyForPolygonStreamingClient()
+    .GetPolygonStreamingClient(KEY_ID);
+```
 
 ## Auto-reconnection Support
 
@@ -30,4 +51,11 @@ It's not easy to add such behavior into the existing classes without breaking ba
 
 ### Examples
 
-TBD
+```cs
+// Default reconnection configuration (5 attempts with 1 to 5 seconds random delay)
+var alpacaDataStreamingClient = Environments.Paper.GetAlpacaDataStreamingClient(SECRET_KEY).WithReconnect();
+
+// Override max reconnection attempts providing custom value for 2nd method argument
+var polygonStreamingClient = Environments.Live.GetPolygonStreamingClient(KEY_ID)
+    .WithReconnect(new ReconnectionParameters { MaxReconnectionAttempts = 10 });
+```
