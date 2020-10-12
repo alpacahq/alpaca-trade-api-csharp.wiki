@@ -24,6 +24,10 @@ TBD
 
 ## Auto-reconnection Support
 
+The default implementation of WebSocket clients in this SDK doesn't handle disconnection events from underlying connection - they just forward it via the `OnSocketClosed` event up to your code and never try to reconnect again. It makes code for these classes more simple and easy to maintain but for most real-world scenarios this behavior is not good enough. Most users expect automatic reconnection capabilities from such streaming adaptors.
+
+It's not easy to add such behavior into the existing classes without breaking backward compatibility and (potentially) introducing the new bugs. The solution is simple - wrap existing implementations into the helper classes that handle reconnection (and most importantly resubscription) properly. These wrappers now can be found in the extensions library and can be easily obtained from the original `IAlpacaDataStreamingClient` and `IPolygonStreamingClient` interfaces using the `WithReconnect` extension methods in a fluent manner.
+
 ### Examples
 
 TBD
