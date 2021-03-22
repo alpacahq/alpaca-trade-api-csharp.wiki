@@ -13,10 +13,13 @@ These endpoints available for both paper and brokerage accounts:
 
 ## Additional Topics
 
-* The new `IHttpClient` interface and strongly-typed clients usage in the ASP.NET Core and Blazor apps discussed on [this](https://github.com/alpacahq/alpaca-trade-api-csharp/wiki/Extensions-Package#ihttpclient-support) page.
-* Two main options for configuring new order placement requests: low-level and high-level described on [this](./Order-Placement) page.
-* How to handle `Paper` and `Live` environments easily with the help of [extension methods](./Environments-handling) provided by SDK.
 * Two authentication options available for Alpaca API connectors discussed on [this](./Authentication-Types) page.
-* The streaming client auto-reconnection support discussed on [this](https://github.com/alpacahq/alpaca-trade-api-csharp/wiki/Extensions-Package#auto-reconnection-support) page.
+* How to handle `Paper` and `Live` environments easily with the help of [extension methods](./Environments-handling) provided by SDK.
+* Two main options for configuring new order placement requests: low-level and high-level described on [this](./Order-Placement) page.
 * Time intervals handling for REST API requests discussed on [this](./Time-Intervals) page.
+
+## Extensions Package
+
+* The new `IHttpClient` interface and strongly-typed clients usage in the ASP.NET Core and Blazor apps discussed on [this](https://github.com/alpacahq/alpaca-trade-api-csharp/wiki/Extensions-Package#ihttpclient-support) page.
+* The streaming client auto-reconnection support discussed on [this](https://github.com/alpacahq/alpaca-trade-api-csharp/wiki/Extensions-Package#auto-reconnection-support) page.
 * The [Alpaca Proxy Agent](https://github.com/shlomikushchi/alpaca-proxy-agent) support discussed on [this](https://github.com/alpacahq/alpaca-trade-api-csharp/wiki/Extensions-Package#proxy-agent-support) page.
