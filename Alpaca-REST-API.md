@@ -19,3 +19,10 @@ var client = Environments.Paper.AlpacaDataClient(new SecretKey(KEY_ID, SECRET_KE
 ```
 
 You can read more about these extension methods on [this](./Environments-handling) Wiki page.
+
+## Pagination Support
+
+The Alpaca Data API v2 returns historical data sets by pages. You can read more about default page size and next page token concept in the [documentation](https://alpaca.markets/docs/api-documentation/api-v2/market-data/alpaca-data-api-v2/historical/). By default SDK returns full
+information received from the server-side so you can implement pagination manually on your side.
+
+But if you need a simple and convenient way for getting a whole data set in one call you can use helper methods `GetHistoricalBarsAsAsyncEnumerable`, `GetHistoricalQuotesAsAsyncEnumerable`, and `GetHistoricalTradesAsAsyncEnumerable` respectively. Each of these methods returns an instance of the `IAsyncEnumerable<T>` interface and does all pagination-handling activity for you.
