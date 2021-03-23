@@ -17,9 +17,13 @@ These endpoints available for both paper and brokerage accounts:
 * How to handle `Paper` and `Live` environments easily with the help of [extension methods](./Environments-handling) provided by SDK.
 * Two main options for configuring new order placement requests: low-level and high-level described on [this](./Order-Placement) page.
 * Time intervals handling for REST API requests discussed on [this](./Time-Intervals) page.
+* Fractional shares trading support discussed on [this](./Order-Placement#fractional-shares) page.
 
 ## Extensions Package
 
-* The new `IHttpClient` interface and strongly-typed clients usage in the ASP.NET Core and Blazor apps discussed on [this](https://github.com/alpacahq/alpaca-trade-api-csharp/wiki/Extensions-Package#ihttpclient-support) page.
-* The streaming client auto-reconnection support discussed on [this](https://github.com/alpacahq/alpaca-trade-api-csharp/wiki/Extensions-Package#auto-reconnection-support) page.
-* The [Alpaca Proxy Agent](https://github.com/shlomikushchi/alpaca-proxy-agent) support discussed on [this](https://github.com/alpacahq/alpaca-trade-api-csharp/wiki/Extensions-Package#proxy-agent-support) page.
+The [Alpaca.Markets.Extensions](https://www.nuget.org/packages/Alpaca.Markets.Extensions) NuGet package contains the set of helper extension methods and interfaces for implementing some application- or scenario-specific tasks:
+
+* The `IAsyncEnumerable<T>` and `IAsyncDisposable` interfaces support for the `IAlpacaDataSubscription<T>` class [this](./Alpaca-Streaming-API#the-iasyncenumerablet-support) page.
+* The `IAsyncEnumerable<T>` interface support for the Alpaca Data API v2 pagination discussed on [this](./Alpaca-REST-API#pagination-support) page.* The new `IHttpClient` interface and strongly-typed clients usage in modern apps discussed on [this](./Extensions-Package#ihttpclient-support) page.
+* The streaming client auto-reconnection support discussed on [this](./Extensions-Package#auto-reconnection-support) page.
+* The [Alpaca Proxy Agent](https://github.com/shlomikushchi/alpaca-proxy-agent) support discussed on [this](./Extensions-Package#proxy-agent-support) page.
