@@ -44,6 +44,10 @@ await client.PostOrderAsync(TrailingStopOrder.Sell("AAPL", 10, TrailOffset.InDol
 await client.PostOrderAsync(OrderSide.Buy.TrailingStop("AAPL", 10, TrailOffset.InPercent(0.90M)));
 ```
 
+## Fractional Shares
+
+The SDK allows you to place market orders with non-integer quantity values specified as a dollar value or share numbers. The new helper type `OrderQuantity` added into the SDK - this type can represent both notional (in dollars) and fractional (in shares) values. You can construct instances of this type using the `Notional` and `Fractinal` static methods respectively. Any `Int64` value can be easily converted into this type using the static method `FromInt64` or implicit cast (this cast allows you to use your existing code that operates with integer quantities without any changes). You can use this new type in the both `NewOrderRequest` and `MarketOrder` classes constructors. You can also get the value of this type from the `IOrder` interface instance using the `GetOrderQuantity` extensions method.
+
 ## Advanced Oder Types
 
 The advanced order types (stop-loss orders, OCO orders, brackets) can be constructed only from simple order types. So, you have to create a base order using one of the methods described in the previous section and call a static factory method for converting this simple order into the advanced one:
