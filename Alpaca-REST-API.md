@@ -42,4 +42,10 @@ await foreach(var bar in _alpacaDataClient
 }
 ```
 
+If the C# compiler tells you that the `GetHistoricalBarsAsAsyncEnumerable` method doesn't exist it means that you've just forgotten to add the next line into your C# file `using` section:
+
+```cs
+using Alpaca.Markets.Extensions;
+```
+
 Please, keep in mind that C# `await foreach` statement will not execute any code behind the loop body until enumerable completion - in this example, it will happen after 150 seconds, but you can use the cancellation token received from the outer code.
