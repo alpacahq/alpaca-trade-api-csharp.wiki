@@ -109,4 +109,10 @@ await foreach (var trade in subscription
 await client.DisconnectAsync();
 ```
 
+If the C# compiler tells you that the `SubscribeTrades` method doesn't exist it means that you've just forgotten to add the next line into your C# file `using` section:
+
+```cs
+using Alpaca.Markets.Extensions;
+```
+
 You shouldn't call `Subscribe` and `Unsubscribe` methods manually - they will be called for you (in the implementation class constructor and inside the `IDisposeAsync` method) automatically. And keep in mind that C# `await foreach` statement will not execute any code behind the loop body until enumerable completion - in this example, it will happen after 15 seconds, but you can use the cancellation token received from the outer code.
