@@ -1,6 +1,10 @@
 # Extensions Package
 
-The [Alpaca.Markets.Extensions](https://www.nuget.org/packages/Alpaca.Markets.Extensions) NuGet package contains some additional helper methods and classes that extend basic SDK features and help to implement some advanced usage scenarios.
+The [Alpaca.Markets.Extensions](https://www.nuget.org/packages/Alpaca.Markets.Extensions) NuGet package contains some additional helper methods and classes that extend basic SDK features and help to implement some advanced usage scenarios. All code examples that use this extension package assume that you've added the next line into your C# file `using` section:
+
+```cs
+using Alpaca.Markets.Extensions;
+```
 
 ## IHttpClient Support
 
