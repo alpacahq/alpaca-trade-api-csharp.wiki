@@ -33,7 +33,7 @@ var client = Environments.Paper.AlpacaDataClient(new SecretKey(KEY_ID, SECRET_KE
 var cancellationTokenSource = new CancellationTokenSource();
 cancellationTokenSource.CancelAfter(TimeSpan.FromSeconds(150));
 
-await foreach(var bar in _alpacaDataClient
+await foreach(var bar in client
     .GetHistoricalBarsAsAsyncEnumerable(
         new HistoricalBarsRequest("AAPL", DateTime.Today.AddDays(-5), DateTime.Today, BarTimeFrame.Hour))
     .WithCancellation(cancellationTokenSource.Token))
