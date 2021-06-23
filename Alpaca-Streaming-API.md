@@ -1,18 +1,18 @@
 # Alpaca Streaming API .NET Clients
 
-All WebSocket-based streaming messages described [here](https://alpaca.markets/docs/api-documentation/api-v2/streaming/) and [here](https://alpaca.markets/docs/api-documentation/api-v2/market-data/streaming/) is available for you via events of `Alpaca.Markets.AlpacaStreamingClient` and `Alpaca.Markets.AlpacaDataStreamingClient` classes respectively. All these events provide you read-only interfaces for related JSON objects.
+All WebSocket-based streaming messages described [here](https://alpaca.markets/docs/api-documentation/api-v2/streaming/) and [here](https://alpaca.markets/docs/api-documentation/api-v2/market-data/alpaca-data-api-v2/real-time/) is available for you via events of [Alpaca.Markets.IAlpacaStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaStreamingClient.html) and [Alpaca.Markets.IAlpacaDataStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataStreamingClient.html) interfaces respectively. All these events provide you read-only interfaces for related JSON objects.
 
 ## Client Instance Creation
 
-For creating an instance of each client class we recommend using special extension methods of the `IEnvironment` interface designed for this task.
+For creating an instance of each client interface we recommend using special extension methods of the [IEnvironment](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IEnvironment.html) interface designed for this task.
 
-For `Alpaca.Markets.AlpacaStreamingClient` class:
+For [Alpaca.Markets.IAlpacaStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaStreamingClient.html) interface:
 
 ```cs
 var client = Environments.Paper.GetAlpacaStreamingClient(new SecretKey(KEY_ID, SECRET_KEY));
 ```
 
-For `Alpaca.Markets.AlpacaDataStreamingClient` class:
+For [Alpaca.Markets.IAlpacaDataStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataStreamingClient.html) interface:
 
 ```cs
 var client = Environments.Paper.AlpacaDataStreamingClient(new SecretKey(KEY_ID, SECRET_KEY));
@@ -22,25 +22,22 @@ You can read more about these extension methods on [this](./Environments-handlin
 
 ## General Usage Pattern
 
-You have to call the `ConnectAsync` method for connecting the stream and the `DisconnectAsync` method for disconnecting. It also would be very helpful to free resources used by the instance of `Alpaca.Markets.AlpacaStreamingClient` or `Alpaca.Markets.AlpacaDataStreamingClient` objects using standard .NET `IDisposable` pattern. Another helpful method is `ConnectAndAuthenticateAsync` - you can use it if you do not want to track _connected_ and _authenticated_ states separately.
+You have to call the [ConnectAsync](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IStreamingClient.html#Alpaca_Markets_IStreamingClient_ConnectAsync_System_Threading_CancellationToken_) method for connecting the stream and the [DisconnectAsync](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IStreamingClient.html#Alpaca_Markets_IStreamingClient_DisconnectAsync_System_Threading_CancellationToken_) method for disconnecting. It also would be very helpful to free resources used by the instance of [Alpaca.Markets.IAlpacaStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaStreamingClient.html) or [Alpaca.Markets.IAlpacaDataStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataStreamingClient.html) objects using standard .NET [System.IDisposable](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable) pattern. Another helpful method is [ConnectAndAuthenticateAsync](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IStreamingClient.html#Alpaca_Markets_IStreamingClient_ConnectAndAuthenticateAsync_System_Threading_CancellationToken_) - you can use it if you do not want to track _connected_ and _authenticated_ states separately.
 
 ## Subscribing Trading Events
 
-The `Alpaca.Markets.AlpacaStreamingClient` class provides two events:
-
-* The `OnAccountUpdate` event occurred when a new account update received from the stream.
-* The `OnTradeUpdate` event occurred when a new trade (order) update received from the stream.
+The [Alpaca.Markets.IAlpacaStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaStreamingClient.html) interface provides single [OnTradeUpdate](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaStreamingClient.html#Alpaca_Markets_IAlpacaStreamingClient_OnTradeUpdate) event occurred when a new trade (order) update received from the stream.
 
 As soon as a client will connect and successfully authenticate you will receive these events. You do not need to call any special methods for enabling/disabling these events - just subscribe to them as usual .NET events.
 
 ## Subscribing Data Updates
 
-The `Alpaca.Markets.AlpacaDataStreamingClient` class uses another approach for active subscriptions management. Each active subscription represented as an instance of `IAlpacaDataSubscription<T>` generic interface, instantiated with a specific update type.
+The [Alpaca.Markets.IAlpacaDataStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataStreamingClient.html) interface uses another approach for active subscription management. Each active subscription represented as an instance of the [Alpaca.Markets.IAlpacaDataSubscription<TApi>](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataSubscription-1.html) generic interface, instantiated with a specific update type.
 
-* You have to obtain such a subscription object using the `GetTradeSubscription`, `GetQuoteSubscription`, or `GetMinuteAggSubscription` method.
-* Each subscription object exposes the `Received` event with a specific update type (`IStreamTrade` for trade subscription, `IStreamQuote` for quote subscription, `IStreamAgg` for minute aggregates subscription) - you should subscribe to this .NET event for receiving notifications from the streaming client.
-* All subscription objects for newly created `Alpaca.Markets.AlpacaDataStreamingClient` class is in the _unsubscribed_ state regardless of .NET event invocations list size.
-* You can change the state of a single subscription object or a list of different subscriptions using the `Subscribe` and `Unsubscribe` methods of the `Alpaca.Markets.AlpacaDataStreamingClient` class respectively.
+* You have to obtain such a subscription object using the [GetTradeSubscription](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataStreamingClient.html#Alpaca_Markets_IAlpacaDataStreamingClient_GetTradeSubscription_System_String_), [GetQuoteSubscription](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataStreamingClient.html#Alpaca_Markets_IAlpacaDataStreamingClient_GetQuoteSubscription_System_String_), [GetMinuteBarSubscription](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataStreamingClient.html#Alpaca_Markets_IAlpacaDataStreamingClient_GetMinuteBarSubscription_System_String_) or [GetDailyBarSubscription](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataStreamingClient.html#Alpaca_Markets_IAlpacaDataStreamingClient_GetDailyBarSubscription_System_String_) method.
+* Each subscription object exposes the [Received](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataSubscription-1.html#Alpaca_Markets_IAlpacaDataSubscription_1_Received) event with a specific update type ([ITrade](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.ITrade.html) for trade subscription, [IQuote](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IQuote.html) for quote subscription, [IBar](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IBar.html) for a minute/daily bars subscription) - you should subscribe to this .NET event for receiving notifications from the streaming client.
+* All subscription objects for newly created [Alpaca.Markets.IAlpacaDataStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataStreamingClient.html) class is in the _unsubscribed_ state regardless of .NET event invocations list size.
+* You can change the state of a single subscription object or a list of different subscriptions using the [Subscribe](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IStreamingDataClient.html#Alpaca_Markets_IStreamingDataClient_Subscribe_Alpaca_Markets_IAlpacaDataSubscription_) and [Unsubscribe](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IStreamingDataClient.html#Alpaca_Markets_IStreamingDataClient_Unsubscribe_Alpaca_Markets_IAlpacaDataSubscription_) methods of the [Alpaca.Markets.IAlpacaDataStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataStreamingClient.html) class respectively.
 
 The next code snippet demonstrates this process in detail - create client, create subscriptions, subscribe events, wait for events, close connection:
 
@@ -79,12 +76,12 @@ client.Unsubscribe(tradeSubscription, quoteSubscription);
 await client.DisconnectAsync();
 ```
 
-## The `IAsyncEnumerable<T>` Support
+## The [IAsyncEnumerable<T>](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1) Support
 
 The [Alpaca.Markets.Extensions](https://www.nuget.org/packages/Alpaca.Markets.Extensions) package contains helper interfaces (and related implementations) and methods for more simple real-time data events consuming in the asynchronous code:
 
-- The `AsAsyncEnumerable` extension method of the `IAlpacaDataSubscription<T>` interface converts the instance of this interface into the instance of `IAsyncEnumerable<T>` interface for consuming it with C# `await foreach` statement.
-- The `IDisposableAlpacaDataSubscription<T>` interface and internal implementation that combines `IAlpacaDataSubscription<IStreamQuote>`, `IAsyncDisposable`, and `IDisposable` interfaces and allows you to consume subscription events in the scope of C# `using` or `await using` statements.
+- The [AsAsyncEnumerable](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.Extensions.AlpacaDataSubscriptionExtensions.html#Alpaca_Markets_Extensions_AlpacaDataSubscriptionExtensions_AsAsyncEnumerable__1_IAlpacaDataSubscription___0__) extension method of the [IAlpacaDataSubscription<TApi>](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataSubscription-1.html) interface converts the instance of this interface into the instance of [IAsyncEnumerable<T>](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1) interface for consuming it with C# `await foreach` statement.
+- The [IDisposableAlpacaDataSubscription<TItem>](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.Extensions.IDisposableAlpacaDataSubscription-1.html) interface and internal implementation that combines [IAlpacaDataSubscription<TApi>](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataSubscription-1.html), [System.IAsyncDisposable](https://docs.microsoft.com/en-us/dotnet/api/system.iasyncdisposable), and [System.IDisposable](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable) interfaces and allows you to consume subscription events in the scope of C# `using` or `await using` statements.
 
 The next code snippet demonstrates both features in action:
 
@@ -115,4 +112,4 @@ If the C# compiler tells you that the `SubscribeTrades` method doesn't exist it 
 using Alpaca.Markets.Extensions;
 ```
 
-You shouldn't call `Subscribe` and `Unsubscribe` methods manually - they will be called for you (in the implementation class constructor and inside the `IDisposeAsync` method) automatically. And keep in mind that C# `await foreach` statement will not execute any code behind the loop body until enumerable completion - in this example, it will happen after 15 seconds, but you can use the cancellation token received from the outer code.
+You shouldn't call [Subscribe](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IStreamingDataClient.html#Alpaca_Markets_IStreamingDataClient_Subscribe_Alpaca_Markets_IAlpacaDataSubscription_) and [Unsubscribe](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IStreamingDataClient.html#Alpaca_Markets_IStreamingDataClient_Unsubscribe_Alpaca_Markets_IAlpacaDataSubscription_) methods manually - they will be called for you (in the implementation class constructor and inside the [DisposeAsync()](https://docs.microsoft.com/en-us/dotnet/api/system.iasyncdisposable.disposeasync) method) automatically. And keep in mind that C# `await foreach` statement will not execute any code behind the loop body until enumerable completion - in this example, it will happen after 15 seconds, but you can use the cancellation token received from the outer code.
