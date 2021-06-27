@@ -16,7 +16,13 @@
 | Operation | URL Path | SDK Method | 
 | --------- | -------- | ---------- |
 | [Get a list of orders](https://alpaca.markets/docs/api-documentation/api-v2/orders/#get-a-list-of-orders) | **[GET]** `/v2/orders` | [Task&lt;IReadOnlyList&lt;IOrder&gt;&gt; ListOrdersAsync(ListOrdersRequest, CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_ListOrdersAsync_Alpaca_Markets_ListOrdersRequest_System_Threading_CancellationToken_) |
-| TBD | TBD | TBD |
+| [Request a new order](https://alpaca.markets/docs/api-documentation/api-v2/orders/#request-a-new-order) | **[POST]** `/v2/orders` | [Task&lt;IOrder&gt; PostOrderAsync(NewOrderRequest, CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_PostOrderAsync_Alpaca_Markets_NewOrderRequest_System_Threading_CancellationToken_) |
+| [Request a new order](https://alpaca.markets/docs/api-documentation/api-v2/orders/#request-a-new-order) | **[POST]** `/v2/orders` | [Task&lt;IOrder&gt; PostOrderAsync(OrderBase, CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_PostOrderAsync_Alpaca_Markets_OrderBase_System_Threading_CancellationToken_) |
+| [Get an order](https://alpaca.markets/docs/api-documentation/api-v2/orders/#get-an-order) | **[GET]** `/v2/orders/{order_id}` | [Task&lt;IOrder&gt; GetOrderAsync(Guid, CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_GetOrderAsync_System_Guid_System_Threading_CancellationToken_) |
+| [Get an order by client order id](https://alpaca.markets/docs/api-documentation/api-v2/orders/#get-an-order-by-client-order-id) | **[GET]** `/v2/orders:by_client_order_id` | [Task&lt; &gt; GetOrderAsync(String, CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_GetOrderAsync_System_String_System_Threading_CancellationToken_) |
+| [Replace an order](https://alpaca.markets/docs/api-documentation/api-v2/orders/#replace-an-order) | **[PATCH]** `/v2/orders/{order_id}` | [Task&lt;IOrder&gt; PatchOrderAsync(ChangeOrderRequest, CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_PatchOrderAsync_Alpaca_Markets_ChangeOrderRequest_System_Threading_CancellationToken_) |
+| [Cancel all orders](https://alpaca.markets/docs/api-documentation/api-v2/orders/#cancel-all-order) | **[DELETE]** `/v2/orders` | [Task&lt;IReadOnlyList&lt;IOrderActionStatus&gt;&gt; DeleteAllOrdersAsync(CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_DeleteAllOrdersAsync_System_Threading_CancellationToken_) |
+| [Cancel an order](https://alpaca.markets/docs/api-documentation/api-v2/orders/#cancel-an-order) | **[DELETE]** `/v2/orders/{order_id}` | [Task&lt;Boolean&gt; DeleteOrderAsync(Guid, CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_DeleteOrderAsync_System_Guid_System_Threading_CancellationToken_) |
 
 ## Positions
 
@@ -27,4 +33,28 @@
 | [Close all positions](https://alpaca.markets/docs/api-documentation/api-v2/positions/#close-all-positions) | **[DELETE]** `/v2/positions`| [Task&lt;IReadOnlyList&lt;IPositionActionStatus&gt;&gt; DeleteAllPositionsAsync(DeleteAllPositionsRequest, CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_DeleteAllPositionsAsync_Alpaca_Markets_DeleteAllPositionsRequest_System_Threading_CancellationToken_) |
 | [Close a position](https://alpaca.markets/docs/api-documentation/api-v2/positions/#close-a-position) | **[DELETE]** `/v2/positions/{symbol}`| [Task&lt;IOrder&gt; DeletePositionAsync(DeletePositionRequest, CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_DeletePositionAsync_Alpaca_Markets_DeletePositionRequest_System_Threading_CancellationToken_) |
 
-TBD
+## Assets
+
+| Operation | URL Path | SDK Method | 
+| --------- | -------- | ---------- |
+| [Get assets](https://alpaca.markets/docs/api-documentation/api-v2/assets/#get-assets) | **[GET]** `v2/assets` | [Task&lt;IReadOnlyList&lt;IAsset&gt;&gt; ListAssetsAsync(AssetsRequest, CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_ListAssetsAsync_Alpaca_Markets_AssetsRequest_System_Threading_CancellationToken_) |
+| [Get an asset](https://alpaca.markets/docs/api-documentation/api-v2/assets/#get-an-asset) | **[GET]** `v2/assets/{symbol}` | [Task&lt;IAsset&gt; GetAssetAsync(String, CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_GetAssetAsync_System_String_System_Threading_CancellationToken_) |
+
+## Watchlists
+
+| Operation | URL Path | SDK Method | 
+| --------- | -------- | ---------- |
+| [Get a list of watchlists](https://alpaca.markets/docs/api-documentation/api-v2/watchlist/#get-a-list-of-watchlists) | **[GET]** `v2/watchlists` | [Task&lt;IReadOnlyList&lt;IWatchList&gt;&gt; ListWatchListsAsync(CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_ListWatchListsAsync_System_Threading_CancellationToken_) |
+| [Create a watchlist](https://alpaca.markets/docs/api-documentation/api-v2/watchlist/#create-a-watchlist) | **[POST]** `v2/watchlists` | [Task&lt;IWatchList&gt; CreateWatchListAsync](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_CreateWatchListAsync_Alpaca_Markets_NewWatchListRequest_System_Threading_CancellationToken_) |
+| [Get a watchlist](https://alpaca.markets/docs/api-documentation/api-v2/watchlist/#get-a-watchlist) | **[GET]** `v2/watchlists/{watchlist_id}` | [Task&lt;IWatchList&gt; GetWatchListByIdAsync(Guid, CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_GetWatchListByIdAsync_System_Guid_System_Threading_CancellationToken_) |
+| [Update watchlist](https://alpaca.markets/docs/api-documentation/api-v2/watchlist/#update-watchlist) | **[PUT]** `v2/watchlists/{watchlist_id}` | [Task&lt;IWatchList&gt; UpdateWatchListByIdAsync(UpdateWatchListRequest, CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_UpdateWatchListByIdAsync_Alpaca_Markets_UpdateWatchListRequest_System_Threading_CancellationToken_) |
+| [Add an asset](https://alpaca.markets/docs/api-documentation/api-v2/watchlist/#add-an-asset) | **[POST]** `v2/watchlists/{watchlist_id}` | [Task&lt;IWatchList&gt; AddAssetIntoWatchListByIdAsync(ChangeWatchListRequest<Guid>, CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_AddAssetIntoWatchListByIdAsync_Alpaca_Markets_ChangeWatchListRequest_System_Guid__System_Threading_CancellationToken_) |
+| [Delete a watchlist](https://alpaca.markets/docs/api-documentation/api-v2/watchlist/#delete-a-watchlist) | **[DELETE]** `v2/watchlists/{watchlist_id}` | [Task&lt;Boolean&gt; DeleteWatchListByIdAsync(Guid, CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_DeleteWatchListByIdAsync_System_Guid_System_Threading_CancellationToken_) |
+| [Remove a symbol from the watchlist](https://alpaca.markets/docs/api-documentation/api-v2/watchlist/#remove-a-symbol-from-the-watchlist) | **[DELETE]** `v2/watchlists/{watchlist_id}/{symbol}` | [Task&lt;IWatchList&gt; DeleteAssetFromWatchListByIdAsync(ChangeWatchListRequest<Guid>, CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_DeleteAssetFromWatchListByIdAsync_Alpaca_Markets_ChangeWatchListRequest_System_Guid__System_Threading_CancellationToken_) |
+
+## Calendar & Clock
+
+| Operation | URL Path | SDK Method | 
+| --------- | -------- | ---------- |
+| [](https://alpaca.markets/docs/api-documentation/api-v2/calendar/#) | **[GET]** `v2/calendar` | [Task&lt; &gt; ]() |
+| [](https://alpaca.markets/docs/api-documentation/api-v2/clock/#) | **[GET]** `v2/clock` | [Task&lt; &gt; ]() |
