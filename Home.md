@@ -6,10 +6,10 @@ The [Alpaca.Markets](https://www.nuget.org/packages/Alpaca.Markets) NuGet packag
 
 These endpoints available for both paper and brokerage accounts:
 
-* Alpaca [Trading API](https://alpaca.markets/docs/api-documentation/api-v2/) - via the [Alpaca.Markets.IAlpacaTradingClient](./Alpaca-REST-API) interface.
-* Alpaca [Market Data API](https://alpaca.markets/docs/api-documentation/api-v2/market-data/alpaca-data-api-v2/historical/) - via the [Alpaca.Markets.IAlpacaDataClient](./Alpaca-REST-API) interface.
-* Alpaca [Trading Data Streaming API](https://alpaca.markets/docs/api-documentation/api-v2/streaming/) - via the [Alpaca.Markets.IAlpacaStreamingClient](./Alpaca-Streaming-API) interface.
+* Alpaca [Trading API](https://alpaca.markets/docs/api-documentation/api-v2/) - via the [Alpaca.Markets.IAlpacaTradingClient](./Alpaca-REST-API) interface (see mappings [here](./REST-API-mappings)).
+* Alpaca [Market Data API](https://alpaca.markets/docs/api-documentation/api-v2/market-data/alpaca-data-api-v2/historical/) - via the [Alpaca.Markets.IAlpacaDataClient](./Alpaca-REST-API) interface (see mappings [here](./REST-API-mappings)).
 * Alpaca [Market Data Streaming API](https://alpaca.markets/docs/api-documentation/api-v2/market-data/alpaca-data-api-v2/real-time/) - via the [Alpaca.Markets.IAlpacaDataStreamingClient](./Alpaca-Streaming-API) interface.
+* Alpaca [Trading Data Streaming API](https://alpaca.markets/docs/api-documentation/api-v2/streaming/) - via the [Alpaca.Markets.IAlpacaStreamingClient](./Alpaca-Streaming-API) interface.
 
 ## Additional Topics
 
