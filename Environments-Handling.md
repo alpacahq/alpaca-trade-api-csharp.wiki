@@ -10,8 +10,6 @@ Alpaca provides 3 different subscription plans for the Data API v2 real-time str
 
 Use the [Alpaca.Markets.Environments.Paper](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.Environments.html#Alpaca_Markets_Environments_Paper) property and [GetAlpacaDataStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.EnvironmentExtensions.html#Alpaca_Markets_EnvironmentExtensions_GetAlpacaDataStreamingClient_Alpaca_Markets_IEnvironment_Alpaca_Markets_SecurityKey_) factory method for creating client connected to the Free IEX data stream. For the Unlimied and Business SIP data stream use the [Alpaca.Markets.Environments.Live](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.Environments.html#Alpaca_Markets_Environments_Live) property and [GetAlpacaDataStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.EnvironmentExtensions.html#Alpaca_Markets_EnvironmentExtensions_GetAlpacaDataStreamingClient_Alpaca_Markets_IEnvironment_Alpaca_Markets_SecurityKey_) method in your code. So Paper environment for free data tier and Live for paid subscriptions.
 
-# Extension Methods
-
 Version 3.5.0 of SDK also provides a set of helper extension methods for even simplifying code above. For example, you can use a next code snippet for achieving same result:
 ```cs
 var client = new Alpaca.Markets.AlpacaTradingClient(
