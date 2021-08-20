@@ -1,8 +1,6 @@
-# Alpaca Streaming API .NET Clients
-
 All WebSocket-based streaming messages described [here](https://alpaca.markets/docs/api-documentation/api-v2/streaming/) and [here](https://alpaca.markets/docs/api-documentation/api-v2/market-data/alpaca-data-api-v2/real-time/) is available for you via events of [Alpaca.Markets.IAlpacaStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaStreamingClient.html) and [Alpaca.Markets.IAlpacaDataStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataStreamingClient.html) interfaces respectively. All these events provide you read-only interfaces for related JSON objects.
 
-## Client Instance Creation
+# Client Instance Creation
 
 For creating an instance of each client interface we recommend using special extension methods of the [IEnvironment](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IEnvironment.html) interface designed for this task.
 
@@ -20,17 +18,17 @@ var client = Environments.Paper.AlpacaDataStreamingClient(new SecretKey(KEY_ID, 
 
 You can read more about these extension methods on [this](./Environments-handling) Wiki page.
 
-## General Usage Pattern
+# General Usage Pattern
 
 You have to call the [ConnectAsync](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IStreamingClient.html#Alpaca_Markets_IStreamingClient_ConnectAsync_System_Threading_CancellationToken_) method for connecting the stream and the [DisconnectAsync](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IStreamingClient.html#Alpaca_Markets_IStreamingClient_DisconnectAsync_System_Threading_CancellationToken_) method for disconnecting. It also would be very helpful to free resources used by the instance of [Alpaca.Markets.IAlpacaStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaStreamingClient.html) or [Alpaca.Markets.IAlpacaDataStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataStreamingClient.html) objects using standard .NET [System.IDisposable](https://docs.microsoft.com/en-us/dotnet/api/system.idisposable) pattern. Another helpful method is [ConnectAndAuthenticateAsync](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IStreamingClient.html#Alpaca_Markets_IStreamingClient_ConnectAndAuthenticateAsync_System_Threading_CancellationToken_) - you can use it if you do not want to track _connected_ and _authenticated_ states separately.
 
-## Subscribing Trading Events
+# Handling Trading Events
 
 The [Alpaca.Markets.IAlpacaStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaStreamingClient.html) interface provides single [OnTradeUpdate](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaStreamingClient.html#Alpaca_Markets_IAlpacaStreamingClient_OnTradeUpdate) event occurred when a new trade (order) update received from the stream.
 
 As soon as a client will connect and successfully authenticate you will receive these events. You do not need to call any special methods for enabling/disabling these events - just subscribe to them as usual .NET events.
 
-## Subscribing Data Updates
+# Subscribing Realtime Data
 
 The [Alpaca.Markets.IAlpacaDataStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataStreamingClient.html) interface uses another approach for active subscription management. Each active subscription represented as an instance of the [Alpaca.Markets.IAlpacaDataSubscription<TApi>](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataSubscription-1.html) generic interface, instantiated with a specific update type.
 
@@ -76,7 +74,7 @@ client.Unsubscribe(tradeSubscription, quoteSubscription);
 await client.DisconnectAsync();
 ```
 
-## The [IAsyncEnumerable<T>](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1) Support
+# The [IAsyncEnumerable<T>](https://docs.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1) Support
 
 The [Alpaca.Markets.Extensions](https://www.nuget.org/packages/Alpaca.Markets.Extensions) package contains helper interfaces (and related implementations) and methods for more simple real-time data events consuming in the asynchronous code:
 
