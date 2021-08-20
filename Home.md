@@ -1,17 +1,13 @@
-# Home
+# Alpaca Markets API Endpoints
 
 The [Alpaca.Markets](https://www.nuget.org/packages/Alpaca.Markets) NuGet package contains the .NET SDK that provides unified access for different API endpoints:
-
-## Alpaca Markets API Endpoints
-
-These endpoints available for both paper and brokerage accounts:
 
 * Alpaca [Trading API](https://alpaca.markets/docs/api-documentation/api-v2/) - via the [Alpaca.Markets.IAlpacaTradingClient](./Alpaca-REST-API) interface (see mappings [here](./REST-API-mappings)).
 * Alpaca [Market Data API](https://alpaca.markets/docs/api-documentation/api-v2/market-data/alpaca-data-api-v2/historical/) - via the [Alpaca.Markets.IAlpacaDataClient](./Alpaca-REST-API) interface (see mappings [here](./REST-API-mappings)).
 * Alpaca [Market Data Streaming API](https://alpaca.markets/docs/api-documentation/api-v2/market-data/alpaca-data-api-v2/real-time/) - via the [Alpaca.Markets.IAlpacaDataStreamingClient](./Alpaca-Streaming-API) interface.
 * Alpaca [Trading Data Streaming API](https://alpaca.markets/docs/api-documentation/api-v2/streaming/) - via the [Alpaca.Markets.IAlpacaStreamingClient](./Alpaca-Streaming-API) interface.
 
-## Additional Topics
+# Additional Topics
 
 * Two authentication options available for Alpaca API connectors discussed on [this](./Authentication-Types) page.
 * How to handle [Paper](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.Environments.html#Alpaca_Markets_Environments_Paper) and [Live](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.Environments.html#Alpaca_Markets_Environments_Live) environments easily with the help of [extension methods](./Environments-handling) provided by SDK.
@@ -19,7 +15,7 @@ These endpoints available for both paper and brokerage accounts:
 * Time intervals handling for REST API requests discussed on [this](./Time-Intervals) page.
 * Fractional shares trading support discussed on [this](./Order-Placement#fractional-shares) page.
 
-## Extensions Package
+# Extensions Package
 
 The [Alpaca.Markets.Extensions](https://www.nuget.org/packages/Alpaca.Markets.Extensions) NuGet package contains the set of helper extension methods and interfaces for implementing some application- or scenario-specific tasks:
 
