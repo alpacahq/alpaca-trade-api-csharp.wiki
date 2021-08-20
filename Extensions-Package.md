@@ -34,7 +34,7 @@ var alpacaDataStreamingClient = Environments.Paper
     .WithReconnect();
 ```
 
-# Auto-reconnection Support
+# Auto-reconnection
 
 The default implementation of WebSocket clients in this SDK doesn't handle disconnection events from the underlying connection - they just forward it via the [SocketClosed](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IStreamingClient.html#Alpaca_Markets_IStreamingClient_SocketClosed) event up to your code and never try to reconnect again. It makes code for these classes more simple and easy to maintain but for most real-world scenarios this behavior is not good enough. Most users expect automatic reconnection capabilities from such streaming adaptors.
 
