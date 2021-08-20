@@ -1,7 +1,3 @@
-# Client Authentication Types
-
-## Alpaca Client Authentication
-
 Both Alpaca APIs (REST and streaming) supports two types of authentication:
 
 * Using the id/secret pair - use the [Alpaca.Markets.SecretKey](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.SecretKey.html) class instance in the appropriate places.
