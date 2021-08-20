@@ -1,7 +1,5 @@
 All REST endpoints described [here](https://alpaca.markets/docs/api-documentation/api-v2/) and [here](https://alpaca.markets/docs/api-documentation/api-v2/market-data/alpaca-data-api-v2/historical/) also available as asynchronous methods of [Alpaca.Markets.IAlpacaTradingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html) and [Alpaca.Markets.IAlpacaDataClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataClient.html) interfaces respectively. All these methods return read-only interfaces for related JSON objects or read-only lists/dictionaries of immutable objects deserialized from JSON and represented via read-only interfaces.
 
-# Client Instance Creation
-
 For creating an instance of each client interface we recommend using special extension methods of the [IEnvironment](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IEnvironment.html) interface designed for this task.
 
 For [Alpaca.Markets.IAlpacaTradingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html) interface:
@@ -10,7 +8,7 @@ For [Alpaca.Markets.IAlpacaTradingClient](https://olegra.github.io/Alpaca.Market
 var client = Environments.Paper.GetAlpacaTradingClient(new SecretKey(KEY_ID, SECRET_KEY));
 ```
 
-For [Alpaca.Markets.AlpacaDataClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataClient.html) interface:
+For [Alpaca.Markets.IAlpacaDataClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataClient.html) interface:
 
 ```cs
 var client = Environments.Paper.AlpacaDataClient(new SecretKey(KEY_ID, SECRET_KEY));
