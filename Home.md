@@ -1,4 +1,4 @@
-# Alpaca Markets API Endpoints
+# Main SDK Package
 
 The [Alpaca.Markets](https://www.nuget.org/packages/Alpaca.Markets) NuGet package contains the .NET SDK that provides unified access for different API endpoints:
 
@@ -7,13 +7,6 @@ The [Alpaca.Markets](https://www.nuget.org/packages/Alpaca.Markets) NuGet packag
 * Alpaca [Market Data Streaming API](https://alpaca.markets/docs/api-documentation/api-v2/market-data/alpaca-data-api-v2/real-time/) - via the [Alpaca.Markets.IAlpacaDataStreamingClient](./Alpaca-Streaming-API) interface.
 * Alpaca [Trading Data Streaming API](https://alpaca.markets/docs/api-documentation/api-v2/streaming/) - via the [Alpaca.Markets.IAlpacaStreamingClient](./Alpaca-Streaming-API) interface.
 
-# Additional Topics
-
-* Two authentication options available for Alpaca API connectors discussed on [this](./Authentication-Types) page.
-* How to handle [Paper](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.Environments.html#Alpaca_Markets_Environments_Paper) and [Live](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.Environments.html#Alpaca_Markets_Environments_Live) environments easily with the help of [extension methods](./Environments-handling) provided by SDK.
-* Two main options for configuring new order placement requests: low-level and high-level described on [this](./Order-Placement) page.
-* Time intervals handling for REST API requests discussed on [this](./Time-Intervals) page.
-* Fractional shares trading support discussed on [this](./Order-Placement#fractional-shares) page.
 
 # Extensions Package
 
@@ -24,3 +17,11 @@ The [Alpaca.Markets.Extensions](https://www.nuget.org/packages/Alpaca.Markets.Ex
 * The new [System.Net.Http.IHttpClientFactory](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataSubscription-1.html) interface and strongly-typed clients usage in modern apps discussed on [this](./Extensions-Package#ihttpclient-support) page.
 * The streaming client auto-reconnection support discussed on [this](./Extensions-Package#auto-reconnection-support) page.
 * The [Alpaca Proxy Agent](https://github.com/shlomikushchi/alpaca-proxy-agent) support discussed on [this](./Extensions-Package#proxy-agent-support) page.
+
+# Additional Topics
+
+* Two authentication options available for Alpaca API connectors discussed on [this](./Authentication-Types) page.
+* How to handle [Paper](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.Environments.html#Alpaca_Markets_Environments_Paper) and [Live](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.Environments.html#Alpaca_Markets_Environments_Live) environments easily with the help of [extension methods](./Environments-handling) provided by SDK.
+* Two main options for configuring new order placement requests: low-level and high-level described on [this](./Order-Placement) page.
+* Time intervals handling for REST API requests discussed on [this](./Time-Intervals) page.
+* Fractional shares trading support discussed on [this](./Order-Placement#fractional-shares) page
