@@ -1,4 +1,4 @@
-All WebSocket-based streaming messages described [here](https://alpaca.markets/docs/api-documentation/api-v2/streaming/) and [here](https://alpaca.markets/docs/api-documentation/api-v2/market-data/alpaca-data-api-v2/real-time/) is available for you via events of [Alpaca.Markets.IAlpacaStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaStreamingClient.html) and [Alpaca.Markets.IAlpacaDataStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataStreamingClient.html) interfaces respectively. All these events provide you read-only interfaces for related JSON objects.
+All WebSocket-based streaming messages described [here](https://alpaca.markets/docs/api-documentation/api-v2/streaming/), [here](https://alpaca.markets/docs/api-documentation/api-v2/market-data/alpaca-data-api-v2/real-time/), and [here](https://alpaca.markets/docs/api-documentation/api-v2/market-data/alpaca-crypto-data/real-time/) is available for you via events of [Alpaca.Markets.IAlpacaStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaStreamingClient.html), [Alpaca.Markets.IAlpacaDataStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataStreamingClient.html), and [Alpaca.Markets.IAlpacaCryptoDataStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaCryptoDataStreamingClient.html) interfaces respectively. All these events provide you read-only interfaces for related JSON objects.
 
 For creating an instance of each client interface we recommend using special extension methods of the [IEnvironment](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IEnvironment.html) interface designed for this task.
 
@@ -12,6 +12,12 @@ For [Alpaca.Markets.IAlpacaDataStreamingClient](https://olegra.github.io/Alpaca.
 
 ```cs
 var client = Environments.Paper.AlpacaDataStreamingClient(new SecretKey(KEY_ID, SECRET_KEY));
+```
+
+For [Alpaca.Markets.IAlpacaCryptoDataStreamingClient](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaDataStreamingClient.html) interface:
+
+```cs
+var client = Environments.Paper.AlpacaCryptoDataStreamingClient(new SecretKey(KEY_ID, SECRET_KEY));
 ```
 
 You can read more about these extension methods on [this](./Environments-handling) Wiki page.
