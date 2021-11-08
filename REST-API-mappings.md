@@ -56,8 +56,8 @@
 
 | Operation | URL Path | SDK Method | 
 | --------- | -------- | ---------- |
-| [Get the calendar](https://alpaca.markets/docs/api-documentation/api-v2/calendar/#Get the calendar) | **[GET]** `v2/calendar` | [Task&lt;IReadOnlyList&lt;ICalendar&gt;&gt; ListCalendarAsync(CalendarRequest, CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_ListCalendarAsync_Alpaca_Markets_CalendarRequest_System_Threading_CancellationToken_) |
-| [Get the clock](https://alpaca.markets/docs/api-documentation/api-v2/clock/#Get the clock) | **[GET]** `v2/clock` | [Task&lt;IClock&gt; GetClockAsync(CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_GetClockAsync_System_Threading_CancellationToken_) |
+| [Get the calendar](https://alpaca.markets/docs/api-documentation/api-v2/calendar/#Get%20the%20calendar) | **[GET]** `v2/calendar` | [Task&lt;IReadOnlyList&lt;ICalendar&gt;&gt; ListCalendarAsync(CalendarRequest, CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_ListCalendarAsync_Alpaca_Markets_CalendarRequest_System_Threading_CancellationToken_) |
+| [Get the clock](https://alpaca.markets/docs/api-documentation/api-v2/clock/#Get%20the%20clock) | **[GET]** `v2/clock` | [Task&lt;IClock&gt; GetClockAsync(CancellationToken)](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IAlpacaTradingClient.html#Alpaca_Markets_IAlpacaTradingClient_GetClockAsync_System_Threading_CancellationToken_) |
 
 # IAlpacaDataClient interface
 
