@@ -51,8 +51,8 @@ await client.ConnectAndAuthenticateAsync();
 
 var waitObjects = new []
 {
-    new AutoResetEvent(false),
-    new AutoResetEvent(false)
+    new System.Threading.AutoResetEvent(false),
+    new System.Threading.AutoResetEvent(false)
 };
 
 var tradeSubscription = client.GetTradeSubscription("AAPL");
@@ -69,11 +69,13 @@ quoteSubscription.Received += (quote) =>
     waitObjects[1].Set();
 };
 
-client.Subscribe(tradeSubscription, quoteSubscription);
+await client.SubscribeAsync(tradeSubscription);
+await client.SubscribeAsync(quoteSubscription);
 
-WaitHandle.WaitAll(waitObjects, TimeSpan.FromSeconds(10));
+System.Threading.WaitHandle.WaitAll(waitObjects, TimeSpan.FromSeconds(10));
 
-client.Unsubscribe(tradeSubscription, quoteSubscription);
+await client.UnsubscribeAsync(tradeSubscription);
+await client.UnsubscribeAsync(quoteSubscription);
 
 await client.DisconnectAsync();
 ```
@@ -96,7 +98,7 @@ await client.ConnectAndAuthenticateAsync();
 var cancellationTokenSource = new CancellationTokenSource();
 cancellationTokenSource.CancelAfter(TimeSpan.FromSeconds(15));
 
-await using var subscription = client.SubscribeTrade(Symbol);
+await using var subscription = await client.SubscribeTradeAwait(Symbol);
 
 await foreach (var trade in subscription
     .AsAsyncEnumerable(cancellationTokenSource.Token)
