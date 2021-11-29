@@ -98,7 +98,7 @@ await client.ConnectAndAuthenticateAsync();
 var cancellationTokenSource = new CancellationTokenSource();
 cancellationTokenSource.CancelAfter(TimeSpan.FromSeconds(15));
 
-await using var subscription = await client.SubscribeTradeAwait(Symbol);
+await using var subscription = await client.SubscribeTradeAsync(Symbol);
 
 await foreach (var trade in subscription
     .AsAsyncEnumerable(cancellationTokenSource.Token)
@@ -110,7 +110,7 @@ await foreach (var trade in subscription
 await client.DisconnectAsync();
 ```
 
-If the C# compiler tells you that the `SubscribeTrades` method doesn't exist it means that you've just forgotten to add the next line into your C# file `using` section:
+If the C# compiler tells you that the `SubscribeTradeAsync` method doesn't exist it means that you've just forgotten to add the next line into your C# file `using` section:
 
 ```cs
 using Alpaca.Markets.Extensions;
