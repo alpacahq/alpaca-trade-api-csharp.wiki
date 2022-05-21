@@ -1,3 +1,9 @@
+❗❗❗ **This information is actual for SDK versions up to 5.x only.** ❗❗❗
+
+Starting from version 6.0 all these interfaces were marked as obsolete. Single struct `Interval<T>` is used across all the SDK for representing both date-only and date-time intervals. It provides a similar approach for specifying start/end date/time points as original interfaces.
+
+***
+
 Many request methods provided by the Alpaca and Polygon REST API client classes allow us to filter data by time. There are two possible time interval types supported by the SDK:
 
 * Inclusive - the start (`a`) and end (`b`) time points are part of the interval. This time interval represented in the SDK via the [Alpaca.Markets.IInclusiveTimeInterval](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.IInclusiveTimeInterval.html) interface. Formally speaking it denotes as `[a … b]` interval and means ![\forall x : a \leqslant x \leqslant b](https://render.githubusercontent.com/render/math?math=%5Cforall%20x%20%3A%20a%20%5Cleqslant%20x%20%5Cleqslant%20b)
