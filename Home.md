@@ -25,5 +25,4 @@ The [Alpaca.Markets.Extensions](https://www.nuget.org/packages/Alpaca.Markets.Ex
 * Two authentication options available for Alpaca API connectors discussed on [this](./Authentication-Types) page.
 * How to handle [Paper](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.Environments.html#Alpaca_Markets_Environments_Paper) and [Live](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.Environments.html#Alpaca_Markets_Environments_Live) environments easily with the help of [extension methods](./Environments-handling) provided by SDK.
 * Two main options for configuring new order placement requests: low-level and high-level described on [this](./Order-Placement) page.
-* Time intervals handling for REST API requests discussed on [this](./Time-Intervals) page.
 * Fractional shares trading support discussed on [this](./Order-Placement#fractional-shares) page
