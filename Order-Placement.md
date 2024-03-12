@@ -47,22 +47,26 @@ The SDK allows you to place market orders with non-integer quantity values speci
 The advanced order types (stop-loss orders, OCO orders, brackets) can be constructed only from simple order types. So, you have to create a base order using one of the methods described in the previous section and call a static factory method for converting this simple order into the advanced one:
 
 * The [OneCancelsOther](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.LimitOrder.html#Alpaca_Markets_LimitOrder_OneCancelsOther_System_Decimal_) method converts [Alpaca.Markets.LimitOrder](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.LimitOrder.html) into the OCO order.
-* The [StopLoss](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.SimpleOrderBase.html#Alpaca_Markets_SimpleOrderBase_StopLoss_System_Decimal_) method converts any simple order into the stop-loss order.
+* The [StopLoss](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.SimpleOrderBase.html#Alpaca_Markets_SimpleOrderBase_StopLoss_System_Decimal_) method converts any simple order into the stop-loss OTO order.
+* The [TakeProfit](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.SimpleOrderBase.html#Alpaca_Markets_SimpleOrderBase_TakeProfit_System_Decimal_) method converts any simple order into the take-profit OTO order.
 * The [Bracket](https://olegra.github.io/Alpaca.Markets/api/Alpaca.Markets.SimpleOrderBase.html#Alpaca_Markets_SimpleOrderBase_Bracket_System_Decimal_System_Decimal_) method converts any simple order into the bracket order.
 
-All three advanced orders examples demonstrate how to place orders described on this [Help](https://alpaca.markets/docs/trading-on-alpaca/orders/) page.
+All three advanced orders' examples demonstrate how to place orders described on this [Help](https://alpaca.markets/docs/trading-on-alpaca/orders/) page.
 
 ```cs
 var client = Environments.Live
     .GetAlpacaTradingClient(new SecretKey(KEY_ID, SECRET_KEY));
 
-// The OCO order with the the stop limit leg order
+// The OCO order with the stop limit leg order
 await client.PostOrderAsync(LimitOrder.Sell("SPY", 100, 301M).OneCancelsOther(299M, 298.5M));
 
 // The stop loss order with the stop limit leg order
 await client.PostOrderAsync(OrderSide.Buy.Market("SPY", 100).StopLoss(299M, 298.5M));
 
-// The bracket order with the too leg's orders - limit and stop limit
+// The take profit order with the limit leg order
+await client.PostOrderAsync(OrderSide.Buy.Market("SPY", 100).TakeProfit(299M));
+
+// The bracket order with the two leg's orders - limit and stop limit
 await client.PostOrderAsync(OrderSide.Buy.Market("SPY", 100).Bracket(301M, 299M, 298.5M));
 ```
 
